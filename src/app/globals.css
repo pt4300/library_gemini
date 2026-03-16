@@ -1,0 +1,281 @@
+@import "tailwindcss";
+
+/* ============================================================
+   CASSETTE FUTURISM DESIGN SYSTEM — TOKENS
+   ============================================================ */
+
+:root {
+  /* ---- Base backgrounds ---- */
+  --cf-bg-primary: #0a0a0f;
+  --cf-bg-secondary: #12121a;
+  --cf-bg-tertiary: #1a1a28;
+  --cf-bg-hover: #222236;
+
+  /* ---- Phosphor accents ---- */
+  --cf-amber: #f5a623;
+  --cf-amber-dim: #c47d15;
+  --cf-amber-glow: rgba(245, 166, 35, 0.15);
+  --cf-green: #39ff14;
+  --cf-green-dim: #2ecc0f;
+  --cf-green-glow: rgba(57, 255, 20, 0.12);
+  --cf-cyan: #00e5ff;
+  --cf-cyan-dim: #00b8cc;
+  --cf-cyan-glow: rgba(0, 229, 255, 0.12);
+  --cf-red: #ff3d3d;
+  --cf-red-dim: #cc2e2e;
+  --cf-red-glow: rgba(255, 61, 61, 0.15);
+
+  /* ---- Text ---- */
+  --cf-text-primary: #e0dcd0;
+  --cf-text-secondary: #8a8578;
+  --cf-text-disabled: #4a4740;
+
+  /* ---- Borders ---- */
+  --cf-border: #2a2a3a;
+  --cf-border-focus: #f5a623;
+
+  /* ---- Spacing (used via --cf-space-N) ---- */
+  --cf-space-1: 0.25rem;
+  --cf-space-2: 0.5rem;
+  --cf-space-3: 0.75rem;
+  --cf-space-4: 1rem;
+  --cf-space-6: 1.5rem;
+  --cf-space-8: 2rem;
+  --cf-space-12: 3rem;
+
+  /* ---- Radius ---- */
+  --cf-radius-sm: 2px;
+  --cf-radius-md: 4px;
+  --cf-radius-lg: 6px;
+
+  /* ---- Shadows / Glows ---- */
+  --cf-glow-amber: 0 0 12px var(--cf-amber-glow);
+  --cf-glow-green: 0 0 12px var(--cf-green-glow);
+  --cf-glow-red: 0 0 12px var(--cf-red-glow);
+  --cf-glow-cyan: 0 0 12px var(--cf-cyan-glow);
+
+  /* ---- Motion ---- */
+  --cf-transition: 150ms ease-in-out;
+  --cf-transition-slow: 300ms ease-in-out;
+}
+
+/* ============================================================
+   TAILWIND v4 THEME MAPPING
+   ============================================================ */
+
+@theme inline {
+  --color-background: var(--cf-bg-primary);
+  --color-foreground: var(--cf-text-primary);
+  --color-card: var(--cf-bg-tertiary);
+  --color-card-foreground: var(--cf-text-primary);
+  --color-popover: var(--cf-bg-secondary);
+  --color-popover-foreground: var(--cf-text-primary);
+  --color-primary: var(--cf-amber);
+  --color-primary-foreground: var(--cf-bg-primary);
+  --color-secondary: var(--cf-bg-tertiary);
+  --color-secondary-foreground: var(--cf-text-primary);
+  --color-muted: var(--cf-bg-secondary);
+  --color-muted-foreground: var(--cf-text-secondary);
+  --color-accent: var(--cf-bg-hover);
+  --color-accent-foreground: var(--cf-text-primary);
+  --color-destructive: var(--cf-red);
+  --color-destructive-foreground: var(--cf-text-primary);
+  --color-border: var(--cf-border);
+  --color-input: var(--cf-border);
+  --color-ring: var(--cf-amber);
+  --color-chart-1: var(--cf-amber);
+  --color-chart-2: var(--cf-green);
+  --color-chart-3: var(--cf-cyan);
+  --color-chart-4: var(--cf-red);
+  --color-chart-5: var(--cf-amber-dim);
+  --radius-sm: var(--cf-radius-sm);
+  --radius-md: var(--cf-radius-md);
+  --radius-lg: var(--cf-radius-lg);
+  --color-sidebar: var(--cf-bg-secondary);
+  --color-sidebar-foreground: var(--cf-text-primary);
+  --color-sidebar-primary: var(--cf-amber);
+  --color-sidebar-primary-foreground: var(--cf-bg-primary);
+  --color-sidebar-accent: var(--cf-bg-hover);
+  --color-sidebar-accent-foreground: var(--cf-text-primary);
+  --color-sidebar-border: var(--cf-border);
+  --color-sidebar-ring: var(--cf-amber);
+  --font-sans: "IBM Plex Mono", "Courier New", monospace;
+  --font-mono: "IBM Plex Mono", "Courier New", monospace;
+  --font-display: "Orbitron", "IBM Plex Mono", monospace;
+}
+
+/* ============================================================
+   BASE STYLES
+   ============================================================ */
+
+* {
+  border-color: var(--cf-border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cf-bg-primary);
+  color: var(--cf-text-primary);
+  font-family: "IBM Plex Mono", "Courier New", monospace;
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================================
+   SCAN-LINE OVERLAY — cassette futurism texture
+   ============================================================ */
+
+.cf-scanlines::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.08) 2px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+}
+
+/* ============================================================
+   CRT FLICKER — subtle page-load animation
+   ============================================================ */
+
+@keyframes crt-flicker {
+  0% { opacity: 0.97; }
+  5% { opacity: 1; }
+  10% { opacity: 0.98; }
+  15% { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+.cf-crt-flicker {
+  animation: crt-flicker 0.5s ease-in-out;
+}
+
+/* ============================================================
+   GLOW UTILITIES
+   ============================================================ */
+
+.cf-glow-amber {
+  box-shadow: var(--cf-glow-amber);
+}
+
+.cf-glow-green {
+  box-shadow: var(--cf-glow-green);
+}
+
+.cf-glow-red {
+  box-shadow: var(--cf-glow-red);
+}
+
+.cf-glow-cyan {
+  box-shadow: var(--cf-glow-cyan);
+}
+
+/* Text glow */
+.cf-text-glow-amber {
+  text-shadow: 0 0 8px var(--cf-amber-glow);
+}
+
+.cf-text-glow-green {
+  text-shadow: 0 0 8px var(--cf-green-glow);
+}
+
+/* ============================================================
+   DISPLAY HEADING STYLE
+   ============================================================ */
+
+.cf-heading {
+  font-family: "Orbitron", "IBM Plex Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--cf-amber);
+}
+
+/* ============================================================
+   FORM INPUTS — cassette style overrides
+   ============================================================ */
+
+input,
+textarea,
+select {
+  background: var(--cf-bg-secondary);
+  color: var(--cf-text-primary);
+  border: 1px solid var(--cf-border);
+  border-radius: var(--cf-radius-sm);
+  font-family: "IBM Plex Mono", "Courier New", monospace;
+  transition: border-color var(--cf-transition), box-shadow var(--cf-transition);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--cf-border-focus);
+  box-shadow: var(--cf-glow-amber);
+  outline: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--cf-text-disabled);
+  font-family: "IBM Plex Mono", "Courier New", monospace;
+}
+
+/* ============================================================
+   SCROLLBAR — themed
+   ============================================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cf-bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--cf-border);
+  border-radius: var(--cf-radius-sm);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cf-amber-dim);
+}
+
+/* ============================================================
+   ACCESSIBILITY
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .cf-scanlines::after {
+    display: none;
+  }
+}
+
+/* ============================================================
+   SELECTION
+   ============================================================ */
+
+::selection {
+  background: var(--cf-amber);
+  color: var(--cf-bg-primary);
+}
